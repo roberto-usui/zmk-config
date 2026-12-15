@@ -57,12 +57,13 @@
                 dual_layer {
 // -----------------------------------------------------------------------------------------
 // |   1|   2  |   3  |   4  |   5  |   6  |    |   7  |   8   |   9  |   0  |   =  | BKSP |
-// |     |      |      | HOME| PSCN | PAUS|    | VOLDN| VOLDN | PLAY | PMN | PSR | ESC  |
+// |     |      |      | HOME| PSCN | PAUS|    | VOLDN| VOLUP | PLAY | PREVT| NXT | PSR | ESC  |
 // | SHFT|      |      | END | PGUP |PGDN |    | MUTE| MUTED | PREVT| NXT | VN- | VP+  |
 //                    | GUI |     | SPC |   | ENT |     | ALT |
                         bindings = <
-   &kp N1    &kp N2      &kp N3    &kp N4    &kp N5    &kp N6    &kp N7   &kp N8   &kp N9    &kp N0   &kp EQUAL  &kp BSPC   &trans    &trans      &trans    &kp HOME  &kp PSCR  &kp PAUSE &trans &trans   &kp VOL_DOWN &kp PLAY_PAUSE &kp PM_prev &kp PS_next &kp ESC
-   &kp LSHFT &trans      &trans    &kp END   &kp PGUP  &kp PGDN  &trans &trans   &kp MUTE        &kp PREV_TRACK  &kp NEXT_TRACK &kp VOL_DOWN &kp VOL_UP
+   &kp N1    &kp N2      &kp N3    &kp N4    &kp N5    &kp N6    &kp N7   &kp N8   &kp N9    &kp N0   &kp EQUAL  &kp BSPC
+   &trans    &trans      &trans    &kp HOME  &kp PSCR  &kp PAUSE &trans &trans   &kp VOL_DOWN &kp PLAY_PAUSE &kp PREV_TRACK &kp PS_next
+   &kp LSHFT &trans      &trans    &kp END   &kp PGUP  &kp PGDN  &trans &trans   &kp MUTE        &kp PREV_TRACK  &kp NEXT_TRACK &kp VOL_DOWN
                             &kp LGUI &trans    &kp SPACE   &kp RET   &trans    &kp RALT
                         >;
                 };
