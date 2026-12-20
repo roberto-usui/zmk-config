@@ -1,0 +1,7 @@
+# Build matrix for the Corne. Used by .github/workflows/build-corne.yml
+---
+include:
+  - board: nice_nano_v2
+    shield: corne_left
+  - board: nice_nano_v2
+    shield: corne_right
