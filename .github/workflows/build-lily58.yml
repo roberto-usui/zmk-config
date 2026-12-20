@@ -1,0 +1,26 @@
+name: Build Lily58 firmware
+on:
+  push:
+    paths:
+      - "config/splitkb_aurora_lily58.*"
+      - "config/west.yml"
+      - "boards/**"
+      - "zephyr/**"
+      - "build-lily58.yaml"
+      - ".github/workflows/build-lily58.yml"
+  pull_request:
+    paths:
+      - "config/splitkb_aurora_lily58.*"
+      - "config/west.yml"
+      - "boards/**"
+      - "zephyr/**"
+      - "build-lily58.yaml"
+      - ".github/workflows/build-lily58.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@v0.3
+    with:
+      build_matrix_path: build-lily58.yaml
+      archive_name: firmware-lily58
