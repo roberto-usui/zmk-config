@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - "config/corne.*"
+      - "config/corne_*"
       - "config/west.yml"
       - "boards/**"
       - "zephyr/**"
