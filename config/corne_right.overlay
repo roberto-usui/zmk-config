@@ -37,11 +37,6 @@
     };
 };
 
-/* No OLED on this half: the header is used by the trackpad. */
-&oled {
-    status = "disabled";
-};
-
 / {
     split_inputs {
         #address-cells = <1>;
