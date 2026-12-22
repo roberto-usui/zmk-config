@@ -31,13 +31,11 @@
         bottom-beta = <5>;
         stationary-threshold = <5>;
 
-        /* Mounting orientation, tested on the hardware: with flip-x + flip-y
-         * alone, finger right moved the cursor down and finger up moved it
-         * left (axes swapped and reversed), so swap X/Y as well.
+        /* Mounting orientation, tested on the hardware: the pad's X and Y
+         * axes are swapped relative to the cursor (finger right moved the
+         * cursor down without any setting), so only swap them.
          */
         switch-xy;
-        flip-x;
-        flip-y;
     };
 };
 
