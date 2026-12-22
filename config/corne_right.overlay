@@ -31,9 +31,11 @@
         bottom-beta = <5>;
         stationary-threshold = <5>;
 
-        /* Adjust to the trackpad's mounting orientation if movement is rotated/mirrored:
-         * switch-xy; flip-x; flip-y;
+        /* Mounting orientation: the pad sits rotated 180°, so invert both axes.
+         * (switch-xy is also available if movement ever comes out rotated 90°.)
          */
+        flip-x;
+        flip-y;
     };
 };
 
