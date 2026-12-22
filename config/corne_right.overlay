@@ -31,9 +31,11 @@
         bottom-beta = <5>;
         stationary-threshold = <5>;
 
-        /* Mounting orientation: the pad sits rotated 180°, so invert both axes.
-         * (switch-xy is also available if movement ever comes out rotated 90°.)
+        /* Mounting orientation, tested on the hardware: with flip-x + flip-y
+         * alone, finger right moved the cursor down and finger up moved it
+         * left (axes swapped and reversed), so swap X/Y as well.
          */
+        switch-xy;
         flip-x;
         flip-y;
     };
