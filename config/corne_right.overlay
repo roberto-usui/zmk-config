@@ -1,0 +1,53 @@
+/*
+ * Corne right half (split peripheral): Azoteq TPS43-201A-S trackpad.
+ *
+ * Wired through the 5 nice!view holes above the controller:
+ *   VCC  -> TPS43 VDD (3.3V)
+ *   GND  -> TPS43 GND
+ *   SDA  -> TPS43 SDA   (P0.17, pro_micro 2)
+ *   SCL  -> TPS43 SCL   (P0.20, pro_micro 3)
+ *   CS   -> TPS43 RDY   (P0.06, pro_micro 1)
+ * TPS43 NRST is left unconnected (reset-gpios is optional in the driver).
+ *
+ * Movement is forwarded to the left (central) half via the input split
+ * below; corne_left.overlay declares the matching split node (same reg).
+ */
+
+&pro_micro_i2c {
+    status = "okay";
+
+    trackpad: iqs5xx@74 {
+        compatible = "azoteq,iqs5xx";
+        reg = <0x74>;
+        rdy-gpios = <&pro_micro 1 GPIO_ACTIVE_HIGH>;
+
+        one-finger-tap;     /* tap = left click */
+        two-finger-tap;     /* two-finger tap = right click */
+        press-and-hold;     /* hold = click and drag */
+        press-and-hold-time = <250>;
+        scroll;             /* two-finger scroll */
+        natural-scroll-y;
+
+        bottom-beta = <5>;
+        stationary-threshold = <5>;
+
+        /* Mounting orientation, tested on the hardware: the pad's X and Y
+         * axes are swapped relative to the cursor (finger right moved the
+         * cursor down without any setting), so only swap them.
+         */
+        switch-xy;
+    };
+};
+
+/ {
+    split_inputs {
+        #address-cells = <1>;
+        #size-cells = <0>;
+
+        trackpad_split: trackpad_split@0 {
+            compatible = "zmk,input-split";
+            reg = <0>;
+            device = <&trackpad>;
+        };
+    };
+};
